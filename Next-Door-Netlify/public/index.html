@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Next Door: an aftercare guide for turning 18 in care</title>
+<meta name="description" content="Practical guidance on housing, money, documents, work and support for young people leaving care at 18.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sky:#EAF1F7; --paper:#FFFFFF; --ink:#13213B; --muted:#51607A;
+  --marigold:#F2A93B; --marigold-d:#B97300; --sage:#2F7D61; --line:#D3DEEA;
+  --head:"Bricolage Grotesque","Trebuchet MS",sans-serif;
+  --body:"Instrument Sans","Segoe UI",Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--sky:#0E1626;--paper:#16223A;--ink:#EDF2F9;--muted:#A5B3C9;--line:#2A3A58;--marigold-d:#F2A93B;--sage:#6FCBA5}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--sky);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--marigold);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
+.brand{font-family:var(--head);font-weight:800;font-size:22px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand i{width:26px;height:32px;border:3px solid var(--ink);border-radius:4px 4px 2px 2px;position:relative;display:inline-block}
+.brand i::after{content:"";position:absolute;right:3px;top:12px;width:5px;height:5px;border-radius:50%;background:var(--marigold)}
+nav a{margin-left:22px;text-decoration:none;font-weight:500;color:var(--muted)}
+nav a:hover{color:var(--ink)}
+.btn{font:600 16px var(--body);border:0;border-radius:10px;padding:12px 20px;cursor:pointer;background:var(--ink);color:var(--sky)}
+.btn.gold{background:var(--marigold);color:#13213B}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 1.05fr;gap:48px;padding:40px 0 72px;align-items:start}
+h1{font-family:var(--head);font-weight:800;font-size:clamp(40px,6vw,68px);line-height:1.02;letter-spacing:-.02em;margin:8px 0 20px}
+.lead{font-size:19px;color:var(--muted);max-width:30em;margin:0 0 26px}
+.facts{display:flex;gap:14px;flex-wrap:wrap;margin:0;padding:0;list-style:none}
+.facts li{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-size:15px}
+
+/* chat */
+.chat{background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 50px -24px rgba(19,33,59,.35);display:flex;flex-direction:column;height:560px;overflow:hidden}
+.chat-head{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+.chat-head strong{font-family:var(--head);font-size:18px}
+.chat-head small{color:var(--muted)}
+.log{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px}
+.msg{max-width:88%;padding:11px 15px;border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg.bot{background:var(--sky);border-bottom-left-radius:4px}
+.msg.me{background:var(--ink);color:var(--sky);align-self:flex-end;border-bottom-right-radius:4px}
+.msg.err{background:#FDECEA;color:#8A1C12}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 18px 12px}
+.chip{font:500 14px var(--body);background:transparent;border:1.5px solid var(--line);color:var(--ink);border-radius:999px;padding:6px 13px;cursor:pointer}
+.chip:hover{border-color:var(--marigold)}
+.composer{display:flex;gap:10px;padding:14px 18px;border-top:1px solid var(--line)}
+.composer textarea{flex:1;resize:none;font:inherit;color:var(--ink);background:var(--sky);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;height:46px}
+.dots span{display:inline-block;width:7px;height:7px;margin-right:4px;border-radius:50%;background:var(--muted);animation:b 1s infinite}
+.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
+@keyframes b{50%{opacity:.25}}
+
+/* sections */
+section.block{padding:64px 0;border-top:1px solid var(--line)}
+h2{font-family:var(--head);font-weight:800;font-size:clamp(28px,4vw,42px);line-height:1.1;margin:0 0 12px;letter-spacing:-.01em}
+.sub{color:var(--muted);max-width:36em;margin:0 0 32px}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:0;padding:0;list-style:none;border-top:4px solid var(--ink)}
+.timeline li{padding:20px 20px 0 0;position:relative}
+.timeline li::before{content:"";position:absolute;top:-10px;left:0;width:16px;height:16px;border-radius:50%;background:var(--marigold);border:3px solid var(--sky)}
+.timeline b{font-family:var(--head);font-size:19px;display:block;margin:8px 0 4px}
+.timeline span{color:var(--muted);font-size:15px}
+.topics{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+details{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:4px 20px}
+summary{cursor:pointer;font-family:var(--head);font-weight:700;font-size:20px;padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:26px;line-height:1;color:var(--marigold-d);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details ul{margin:0 0 16px;padding-left:20px;color:var(--muted)}
+details li{margin:6px 0}
+details button{margin:0 0 18px}
+.rights{background:var(--ink);color:#EDF2F9;border-radius:22px;padding:40px;display:grid;grid-template-columns:1.2fr 1fr;gap:32px}
+.rights h2{color:#EDF2F9}.rights p{color:#B9C6DA;margin:0}
+.rights ul{margin:0;padding-left:20px;color:#EDF2F9}
+.help{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:22px 26px;margin-top:24px}
+footer{padding:36px 0 60px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+
+/* key dialog */
+dialog{border:1px solid var(--line);border-radius:18px;background:var(--paper);color:var(--ink);padding:28px;max-width:460px;width:calc(100% - 32px)}
+dialog::backdrop{background:rgba(10,18,32,.55)}
+dialog h3{font-family:var(--head);font-size:24px;margin:0 0 6px}
+dialog p{color:var(--muted);font-size:15px;margin:0 0 16px}
+dialog input{width:100%;font:inherit;color:var(--ink);background:var(--sky);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:16px}
+.row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr}
+  .timeline{grid-template-columns:1fr 1fr;row-gap:28px}
+  .topics,.rights{grid-template-columns:1fr}
+  nav a{display:none}
+  .chat{height:520px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#"><i></i>Next Door</a>
+    <nav><a href="#first-90">First 90 days</a><a href="#topics">Guides</a><a href="#rights">Your rights</a>
+      <span class="btn ghost" aria-label="AI connection">AI guide</span></nav>
+  </header>
+
+  <main>
+  <div class="hero">
+    <div>
+      <h1>Turning 18 in care doesn’t mean doing it alone.</h1>
+      <p class="lead">A plain-language aftercare guide for young people leaving care: where to live, how to handle money, which documents to get, and who has to help you. Ask anything on the right.</p>
+      <ul class="facts">
+        <li>Free to use</li>
+        <li>No sign-up</li>
+        <li>Your chat stays in your browser</li>
+      </ul>
+    </div>
+
+    <div class="chat" aria-label="Aftercare assistant">
+      <div class="chat-head"><div><strong>Ask the guide</strong><br><small>Not a lawyer or caseworker, but it can point you the right way.</small></div></div>
+      <div class="log" id="log" aria-live="polite"></div>
+      <div class="chips" id="chips">
+        <button class="chip" type="button">I have nowhere to live after my birthday</button>
+        <button class="chip" type="button">Which documents do I need?</button>
+        <button class="chip" type="button">How do I budget on a small income?</button>
+      </div>
+      <div class="composer">
+        <textarea id="input" rows="1" placeholder="Type your question…" aria-label="Your question"></textarea>
+        <button class="btn gold" id="send" type="button">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="block" id="first-90">
+    <h2>Your first 90 days, in order</h2>
+    <p class="sub">You don’t need to sort everything at once. Start here and ask the guide to break any step down further.</p>
+    <ol class="timeline">
+      <li><b>Before you turn 18</b><span>Ask for your pathway or leaving-care plan in writing. Name a person you trust to attend the meeting.</span></li>
+      <li><b>Week 1</b><span>Confirm where you’ll sleep. Collect your ID, birth certificate and bank details.</span></li>
+      <li><b>Month 1</b><span>Set up a bank account, register for benefits you’re entitled to, and find a doctor.</span></li>
+      <li><b>Month 3</b><span>Review the plan. Is housing stable? Do you have a work or study route? Who’s your go-to adult?</span></li>
+    </ol>
+  </section>
+
+  <section class="block" id="topics">
+    <h2>Guides by topic</h2>
+    <p class="sub">Open a topic for the essentials, or tap “Ask about this” to talk it through.</p>
+    <div class="topics">
+      <details><summary>A place to live</summary>
+        <ul><li>Ask your care team what housing support you’re entitled to and when it starts.</li><li>Look into supported housing, student halls and shared rooms with references.</li><li>Never sign a tenancy you haven’t had someone read with you.</li></ul>
+        <button class="btn ghost ask" type="button" data-q="Explain my housing options after leaving care and what to do first.">Ask about this</button></details>
+      <details><summary>Money and budgeting</summary>
+        <ul><li>Open a bank account in your own name and keep your card and PIN private.</li><li>Write down fixed costs first: rent, phone, travel, food.</li><li>Check for leaving-care grants, benefits and allowances.</li></ul>
+        <button class="btn ghost ask" type="button" data-q="Help me build a simple monthly budget as a care leaver.">Ask about this</button></details>
+      <details><summary>Documents and ID</summary>
+        <ul><li>Birth certificate, national ID or passport, and any residence papers.</li><li>School and exam certificates, medical records, and bank details.</li><li>Keep copies in a folder and a photo of each on your phone.</li></ul>
+        <button class="btn ghost ask" type="button" data-q="Which documents should I gather before leaving care, and how do I get missing ones?">Ask about this</button></details>
+      <details><summary>Education and work</summary>
+        <ul><li>Ask about fee support, scholarships and apprenticeships for care leavers.</li><li>Build a short CV, even with little experience.</li><li>Look for training programmes that pay a stipend.</li></ul>
+        <button class="btn ghost ask" type="button" data-q="Help me plan my next step in education or work after care.">Ask about this</button></details>
+      <details><summary>Health and wellbeing</summary>
+        <ul><li>Register with a doctor and keep a copy of your medical history.</li><li>Leaving care is stressful. Talking to someone is a strength.</li><li>Keep a list of people you can call on a bad day.</li></ul>
+        <button class="btn ghost ask" type="button" data-q="I'm feeling anxious about leaving care. Where can I find support?">Ask about this</button></details>
+      <details><summary>People and support</summary>
+        <ul><li>Name one adult who can speak up for you.</li><li>Stay in touch with mentors, former carers and care-leaver groups.</li><li>You can ask for an advocate when decisions are made about you.</li></ul>
+        <button class="btn ghost ask" type="button" data-q="How do I find an advocate or mentor as a care leaver?">Ask about this</button></details>
+    </div>
+  </section>
+
+  <section class="block" id="rights">
+    <div class="rights">
+      <div><h2>You have rights</h2><p>Rules differ by country and state, but most places set legal duties for the authorities who looked after you. Ask the guide what applies where you live.</p></div>
+      <ul><li>A written plan for your transition</li><li>A named person responsible for your case</li><li>Support with housing, education and health</li><li>The right to see your own records</li></ul>
+    </div>
+    <div class="help"><strong>In danger or have nowhere safe tonight?</strong> Contact your local emergency number or child helpline now. The guide can help you find one, but it can’t send help.</div>
+  </section>
+  </main>
+
+  <footer>Next Door gives general information, not legal or professional advice. Please confirm important decisions with your caseworker or a qualified adviser.</footer>
+</div>
+
+
+
+<script>
+const $ = id => document.getElementById(id);
+const log = $("log");
+const input = $("input");
+const sendBtn = $("send");
+let history = [];
+let busy = false;
+
+function add(text, cls) {
+  const d = document.createElement("div");
+  d.className = "msg " + cls;
+  d.textContent = text;
+  log.appendChild(d);
+  log.scrollTop = log.scrollHeight;
+  return d;
+}
+
+add("Hi, I’m here to help you plan life after care. What’s on your mind: housing, money, documents, work, or something else?", "bot");
+
+async function ask(text) {
+  text = (text || "").trim();
+  if (!text || busy) return;
+
+  $("chips").style.display = "none";
+  add(text, "me");
+  input.value = "";
+  history.push({ role: "user", content: text });
+
+  busy = true;
+  sendBtn.disabled = true;
+  const wait = document.createElement("div");
+  wait.className = "msg bot";
+  wait.innerHTML = '<span class="dots"><span></span><span></span><span></span></span>';
+  log.appendChild(wait);
+  log.scrollTop = log.scrollHeight;
+
+  try {
+    const response = await fetch("/.netlify/functions/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ messages: history.slice(-20) })
+    });
+    const data = await response.json().catch(() => ({}));
+    wait.remove();
+
+    if (!response.ok) {
+      history.pop();
+      add(data.error || `Request failed (${response.status}).`, "err");
+    } else if (!data.reply) {
+      history.pop();
+      add("The AI returned an empty answer. Please try again.", "err");
+    } else {
+      history.push({ role: "assistant", content: data.reply });
+      add(data.reply, "bot");
+    }
+  } catch (error) {
+    wait.remove();
+    history.pop();
+    add("I couldn't reach the AI service. Please try again in a moment.", "err");
+  } finally {
+    busy = false;
+    sendBtn.disabled = false;
+    input.focus();
+  }
+}
+
+sendBtn.addEventListener("click", () => ask(input.value));
+input.addEventListener("keydown", event => {
+  if (event.key === "Enter" && !event.shiftKey) {
+    event.preventDefault();
+    ask(input.value);
+  }
+});
+document.querySelectorAll(".chip").forEach(chip => {
+  chip.addEventListener("click", () => ask(chip.textContent));
+});
+document.querySelectorAll(".ask").forEach(button => {
+  button.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    ask(button.dataset.q);
+  });
+});
+</script>
+</body>
+</html>
